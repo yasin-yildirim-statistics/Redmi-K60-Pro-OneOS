@@ -404,6 +404,8 @@ class ProfilesTest {
                 Profiles.S_8450_JP, Profiles.S_8450_DCM, Profiles.S_ULTRA_8450_DCM,
                 // 0.5.77: the docomo Galaxy S23 (SC-51D).
                 Profiles.S_8550_DCM,
+                // Port: Redmi K60 Pro (socrates, SM8550, LineageOS 24).
+                Profiles.SOCRATES,
             ),
             Profiles.BUILT_IN,
         )
