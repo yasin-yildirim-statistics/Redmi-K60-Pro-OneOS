@@ -353,6 +353,7 @@ class ProfilesTest {
                 Profiles.ID_S_ULTRA_8550_JP, // 0.4.92: the au S23 Ultra, the S23 Ultra's list
                 Profiles.ID_S_8550_JP, // 0.4.93: the au S23, the S23's list
                 Profiles.ID_FLIP5, // 0.5.46 (owner): the S23s' chip
+                Profiles.ID_SOCRATES, // Port: Redmi K60 Pro (SM8550, LineageOS 24)
                 Profiles.ID_FOLD5, // 0.5.47 (owner): the same chip
                 Profiles.ID_S_8750_JP, // 0.5.51: the au S25, the S25's list
                 Profiles.ID_S_8550_DCM, // 0.5.77: the docomo S23, the S23's list
@@ -891,7 +892,7 @@ class ProfilesTest {
                 assertNull(p.id, p.choice(Images.ID_ONEUI95))
             }
         }
-        assertEquals(73, Profiles.BUILT_IN.count { it.choice(Images.ID_ONEUI95) != null }) // 0.5.77: + the Tab A11, + the docomo S23, + the M47 5G; 0.5.71: + the M17 5G; 0.5.70: + the Tab S10 Lite and Lite 5G; 0.5.51: + the au S25; + the Tab S10 FE+; + the Tab S11 Ultra 5G; pull request #482: + the Tab A9 and Tab A9 Wi-Fi; 0.5.68: + the A37
+        assertEquals(74, Profiles.BUILT_IN.count { it.choice(Images.ID_ONEUI95) != null }) // + socrates (Redmi K60 Pro); 0.5.77: + the Tab A11, + the docomo S23, + the M47 5G; 0.5.71: + the M17 5G; 0.5.70: + the Tab S10 Lite and Lite 5G; 0.5.51: + the au S25; + the Tab S10 FE+; + the Tab S11 Ultra 5G; pull request #482: + the Tab A9 and Tab A9 Wi-Fi; 0.5.68: + the A37
         assertEquals(listOf(Images.ID_OXYGEN16), Profiles.A06.choices.map { it.imageId })
     }
 }

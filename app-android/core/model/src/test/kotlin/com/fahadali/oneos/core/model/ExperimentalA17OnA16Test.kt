@@ -87,9 +87,9 @@ class ExperimentalA17OnA16Test {
 
     @Test
     fun installdTablesOfOneUi8OnlyForThePair() {
-        assertEquals(setOf(InstalldExpected.SHA256, InstalldExpected.SHA256_95), InstalldExpected.accepted(37))
+        assertEquals(setOf(InstalldExpected.SHA256, InstalldExpected.SHA256_95, InstalldExpected.SHA256_AOSP_A17), InstalldExpected.accepted(37))
         assertEquals(
-            setOf(InstalldExpected.SHA256, InstalldExpected.SHA256_95, InstalldExpected.SHA256_A16, InstalldExpected.SHA256_A16_ONEUI80),
+            setOf(InstalldExpected.SHA256, InstalldExpected.SHA256_95, InstalldExpected.SHA256_AOSP_A17, InstalldExpected.SHA256_A16, InstalldExpected.SHA256_A16_ONEUI80),
             InstalldExpected.accepted(37, a17OnA16 = true),
         )
         assertEquals(InstalldExpected.accepted(36), InstalldExpected.accepted(36, a17OnA16 = true))
