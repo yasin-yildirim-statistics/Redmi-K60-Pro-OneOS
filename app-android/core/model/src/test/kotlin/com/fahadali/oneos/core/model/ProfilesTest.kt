@@ -689,6 +689,7 @@ class ProfilesTest {
                 Profiles.S26_FE, // 0.5.28: the Z Flip7's systems
                 Profiles.S_8750_JP, // 0.5.51: the au S25
                 Profiles.S_8550_DCM, // 0.5.77: the docomo S23
+                Profiles.SOCRATES, // Port: Redmi K60 Pro (socrates, SM8550, LineageOS 24)
             ),
             Profiles.BUILT_IN.filter { it.choice(Images.ID_PIXEL_KOMODO) != null },
         )
