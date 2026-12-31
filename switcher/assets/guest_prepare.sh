@@ -10900,6 +10900,10 @@ mount_payload() {
     # The guest keeps One UI's module then, staged or not; Google's own (Pixel,
     # the X9U IN) is mounted as before.
     if [ "$NAME" = cellbroadcast ]; then
+        if [ ! -d /system/priv-app/NetworkStackGoogle ] && [ -d /system/priv-app/NetworkStack ]; then
+            echo "cellbroadcast: host uses AOSP/LineageOS-signed networkstack; host module stays (android.uid.networkstack has one signer)"
+            return 0
+        fi
         case "$SRC" in
             */com.android.cellbroadcast.apex|*/com.android.cellbroadcast.capex)
                 echo "cellbroadcast: the image's ${SRC##*/} is built from source, not Google's; One UI's module stays (android.uid.networkstack has one signer)"
@@ -11935,8 +11939,24 @@ bind_host_app() {
     echo "!!! no readable $3 from One UI either; binding $1 as it is"
     bind_host_dir "$1" "$2" && echo "Host $(basename "$1") -> $2"
 }
-bind_host_app /system/priv-app/NetworkStackGoogle "$ROOTFS/system/priv-app/NetworkStack" com.google.android.networkstack
-bind_host_app /system/app/CaptivePortalLoginGoogle "$ROOTFS/system/app/CaptivePortalLogin" com.google.android.captiveportallogin
+HOST_NS=/system/priv-app/NetworkStackGoogle
+HOST_NS_PKG=com.google.android.networkstack
+if [ ! -d "$HOST_NS" ] && [ -d /system/priv-app/NetworkStack ]; then
+    HOST_NS=/system/priv-app/NetworkStack
+    HOST_NS_PKG=com.android.networkstack
+fi
+HOST_CP=/system/app/CaptivePortalLoginGoogle
+HOST_CP_PKG=com.google.android.captiveportallogin
+if [ ! -d "$HOST_CP" ] && [ -d /system/app/CaptivePortalLogin ]; then
+    HOST_CP=/system/app/CaptivePortalLogin
+    HOST_CP_PKG=com.android.captiveportallogin
+fi
+for _gns in "$ROOTFS/system/priv-app/NetworkStack" "$ROOTFS/system/priv-app/NetworkStackGoogle" "$ROOTFS/system/priv-app/InProcessNetworkStack"; do
+    [ -d "$_gns" ] && bind_host_app "$HOST_NS" "$_gns" "$HOST_NS_PKG"
+done
+for _gcp in "$ROOTFS/system/app/CaptivePortalLogin" "$ROOTFS/system/app/CaptivePortalLoginGoogle"; do
+    [ -d "$_gcp" ] && bind_host_app "$HOST_CP" "$_gcp" "$HOST_CP_PKG"
+done
 if [ -d "$GUEST_SYSTEM_EXT/priv-app/CellBroadcastService" ]; then
     $BB mount -t tmpfs -o ro,size=4k,mode=755 tmpfs "$GUEST_SYSTEM_EXT/priv-app/CellBroadcastService" && \
         echo "Hid guest system_ext/priv-app/CellBroadcastService"
