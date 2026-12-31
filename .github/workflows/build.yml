@@ -31,6 +31,12 @@ jobs:
           GH_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :core:model:test :core:safety:test --no-daemon
 
+      - name: Build and stage guest manager APK
+        env:
+          GH_PACKAGES_USER: ${{ github.actor }}
+          GH_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: sh scripts/build-guest-manager.sh debug
+
       - name: Assemble Full Debug APK
         working-directory: app-android
         env:
