@@ -92,7 +92,11 @@ object CustomRomRule {
     /** A Samsung bootloader version (not "unknown", not another maker's). */
     fun samsungBootloader(bootloader: String): Boolean = SAMSUNG_BOOTLOADER.matches(bootloader.trim().uppercase())
 
+    /** Ported non-Samsung devices explicitly allowed to run on LineageOS / AOSP hosts. */
+    private val PORTED_MODELS = setOf("22127RK46C")
+
     fun check(s: Signals): Finding? {
+        if (s.model.trim().uppercase() in PORTED_MODELS) return null
         val oneUi = s.oneUiRaw.isNotBlank()
         val bl = s.bootloader.trim().uppercase()
         val blSamsung = samsungBootloader(bl)

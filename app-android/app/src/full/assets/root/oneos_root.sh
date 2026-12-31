@@ -162,6 +162,8 @@ INSTALLD_OK_36="a7c17883707d9b0b85e3f75f6d83cb4522ba1d120026d29308b69da968945977
 # phones updated to One UI 9.5). Accepted only with a set whose guards.txt has RUNTIME_CODES: its
 # services_patched.jar reads the codes from this phone's table instead of carrying One UI 9.0's.
 INSTALLD_SHA_95=86a30991dbd5d91aeda1726ec860b12a2d057dd7b9ca3872f32376478078a23c
+# Port: AOSP / LineageOS 24 (Android 17, 55-method IInstalld) on Redmi K60 Pro (socrates).
+INSTALLD_SHA_AOSP17=1f1b94c0353fb2e69862a0f0411d70576a2bc8609e10c6788b425e0bdc41b874
 RUNTIME_CODES="# installd and IOemNetd codes read on the phone at runtime (OneOSInstalldCodes, OneOSOemNetdCodes): One UI 9.0 and 9.5 phones"
 # Session scripts from switcher/assets plus the expected installd table.
 SCRIPTS="guest_runtime.sh guest_root guest_zygiskd guest_zygisk_ptrace guest_zygisk.so guest_vector.bundle guest_manager.apk oneos_switch.sh boot_status.sh OneOSBootStatus.dex oneos_boot_icon.png guest_prepare.sh guest_agent.sh guest_start.sh guest_props.sh return_to_oneui.sh libsec-ril-patch.sh check_host_apex.sh bridges.sh fold8_coloros.sh OneOSFold8Geometry.dex fold8_pixel.sh guest_google.sh zygote_exec OneOSEdmStub.dex oneos_btaudio oneos_essential_key oneos_bpf_ringbuf OneOSOverlayDimen.dex OneOSAmbientTrigger.dex OneOSCsc.dex OneOSPixelCorners.apk OneOSEvoxCorners.apk OneOSPixel18Corners.apk OneOSGsi18Corners.apk OneOSMotoCorners.apk OneOSPixel18Display.apk OneOSDefaultRefresh.apk OneOSJackInput.apk OneOSNoHidlBiometrics.apk OneOSPowerProfile.apk OneOSHyperDoze.apk OneOSMicTile.apk oneos_devices.tsv oneos_devpics.tar OneOSGalleryStub.apk oneos_c2nrect.so liboneos_sbaidl.so OneOSRcdCorners.apk OneOSTabS9FeBrightness.apk OneOSTabS9FeCamCompat.jar samcam_oneui_compat.txt OneOSCamOneUiCompat-e5.m.jar OneOSCamOneUiCompat-f5.k.jar host_installd.txt"
@@ -317,6 +319,7 @@ profile_info() {
         m36) echo "SM-M366 m36x s5e8835 bar" ;;
         m47) echo "SM-M476 m47xq SM6475 bar" ;;
         a15-5g) echo "SM-A156 a15x MT6835 bar" ;;
+        socrates) echo "22127RK46C socrates SM8550 bar" ;;
         *) return 1 ;;
     esac
 }
@@ -1015,6 +1018,19 @@ profile_set() {
         "s-ultra-8550-jp oxygenos16-cph2745") echo oxygen16 ;;
         "s-ultra-8550-jp originos7-pd2609ma") echo originos ;;
         "s-ultra-8550-jp helloui17-wukong") echo helloui17 ;;
+        "socrates coloros17-findx9u-in-1105") echo x9u-in-1105-sultra ;;
+        "socrates pixel9proxl-komodo") echo pixel9-sultra ;;
+        "socrates infinityx41-findx9u") echo infinityx ;;
+        "socrates lineage24-infiniti") echo lineage ;;
+        "socrates hyperos-lhasa") echo hyper-f8u ;;
+        "socrates hyperos-hongkong") echo hyper-hk ;;
+        "socrates nothingos5-asteroids") echo nothing-a ;;
+        "socrates originos7-pd2609ma") echo originos ;;
+        "socrates pixelos17-onyx") echo pixelos ;;
+        "socrates evox17-garnet") echo evox ;;
+        "socrates pixel18-panther") echo pixel18 ;;
+        "socrates helloui17-wukong") echo helloui17 ;;
+        "socrates oneui95-s948b") echo oneui95 ;;
         "s-9925 oxygenos16-cph2745") echo oxygen16 ;;
         "a16-mtk oxygenos16-cph2745") echo oxygen16 ;;
         # 0.4.93: the au Galaxy S23 (SCG19): the S23's rows, untested.
@@ -1606,7 +1622,7 @@ check_table() { # <file> <image id>
     if [ "$(image_sdk "$2")" = 36 ]; then carried=$INSTALLD_SHA_36 ok=$INSTALLD_OK_36
     else carried=$INSTALLD_SHA ok=$INSTALLD_SHA
         if grep -qxF "$RUNTIME_CODES" "$STAGE/guards.txt" 2>/dev/null; then
-            ok="$ok $INSTALLD_SHA_95"
+            ok="$ok $INSTALLD_SHA_95 $INSTALLD_SHA_AOSP17"
             # Tester build: a set that reads the codes at runtime maps each call to One UI 8.5's or 8.0's
             # code by name and signature and refuses one the phone lacks, as it does for One UI 9.5's table.
             a17_on_a16 "$2" && ok="$ok $INSTALLD_OK_36"

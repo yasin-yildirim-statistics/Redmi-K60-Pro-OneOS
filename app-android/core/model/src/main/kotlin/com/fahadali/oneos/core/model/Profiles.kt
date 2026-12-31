@@ -176,6 +176,7 @@ object Profiles {
     const val ID_M47 = "m47"
     const val ID_A15_5G = "a15-5g"
     const val ID_S26_FE = "s26-fe"
+    const val ID_SOCRATES = "socrates"
 
     /** The SM8750 and SM8650 phones' note ([PhoneProfile.notes]) and its [Finding.reason]. */
     const val ID_NOTE_OLDER_VENDOR = "profile-vendor-older"
@@ -890,6 +891,30 @@ object Profiles {
         form = FormFactor.BAR,
         choices = listOf(X9U_IN_1105_CHOICE, PIXEL9_CHOICE, INFINITYX_CHOICE, LINEAGE_CHOICE, HYPEROS_CHOICE, HYPEROS_HK_CHOICE.copy(tested = true), OXYGEN16_CHOICE, NOTHING_CHOICE.copy(tested = true), ORIGINOS_CHOICE) + ONEUI95_CHOICE, // 0.5.19: Nothing OS (Metroid) at the owner's request, untested
         notes = listOf(EXPECT_NO_START),
+    ))
+
+    /**
+     * Redmi K60 Pro (socrates) running LineageOS 24 (Android 17, CP2A.260605.016, SM8550 Snapdragon 8 Gen 2,
+     * vendor API 33, kernel 5.15, 1440x3200 @ 120Hz, brightnessMaximum 1.0, KernelSU Next, AOSP 55-method installd).
+     */
+    val SOCRATES = withPixelOs(PhoneProfile(
+        id = ID_SOCRATES,
+        label = "Redmi K60 Pro",
+        modelPrefix = "22127RK46C",
+        codename = "socrates",
+        socModel = "SM8550",
+        form = FormFactor.BAR,
+        choices = listOf(
+            X9U_IN_1105_CHOICE,
+            PIXEL9_CHOICE,
+            INFINITYX_CHOICE,
+            LINEAGE_CHOICE,
+            HYPEROS_CHOICE,
+            HYPEROS_HK_CHOICE,
+            NOTHING_A_CHOICE,
+            ORIGINOS_CHOICE,
+        ) + ONEUI95_CHOICE,
+        notes = listOf(olderVendor("33 (Android 13)", "5.15")),
     ))
 
     /**
@@ -1634,6 +1659,7 @@ object Profiles {
         S26_FE, S_PLUS_8450, TAB_S9, GTA9, GTA9_WIFI, GTA11_WIFI, TAB_S10_FE, TAB_S10_FE_WIFI, TAB_S10_FE_PLUS_WIFI, TAB_S12_ULTRA, TAB_S9_FE_PLUS, TAB_S9_FE, TAB_S9_FE_5G, TAB_S9_ULTRA, TAB_S11, TAB_S11_ULTRA, TAB_S11_ULTRA_5G, TAB_S10_LITE, TAB_S10_LITE_5G,
         S_8750_JP, S_8450_JP, S_8450_DCM, S_ULTRA_8450_DCM,
         S_8550_DCM,
+        SOCRATES,
     )
 
     /**

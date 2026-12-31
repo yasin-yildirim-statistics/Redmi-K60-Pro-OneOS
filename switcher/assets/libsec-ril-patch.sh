@@ -136,7 +136,7 @@ restart_ril() {
 }
 
 apply() {
-    [ -f "$LIB" ] || { echo "inbound SMS: $LIB is missing; not patching"; return 1; }
+    [ -f "$LIB" ] || { echo "inbound SMS: no Samsung libsec-ril.so (standard AOSP/QTI RIL); skipping"; return 0; }
     if is_mounted; then
         case "$(mount_src)" in
             *libsec-ril.session.so)

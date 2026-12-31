@@ -1597,8 +1597,8 @@ while :; do
         st=$(timeout 5 am get-started-user-state 0 2>&1)
         case "$st" in
             *RUNNING_UNLOCKED*) up=$t; say "user 0 unlocked after ${t}s" ;;
-            # An am without the command: One UI's home screen process instead.
-            *nknown*|*rror*) pidof com.sec.android.app.launcher >/dev/null && { up=$t; say "One UI Home running after ${t}s"; } ;;
+            # An am without the command: One UI's home screen (or LineageOS Trebuchet) instead.
+            *nknown*|*rror*) (pidof com.sec.android.app.launcher >/dev/null || pidof com.android.launcher3 >/dev/null) && { up=$t; say "Host Home running after ${t}s"; } ;;
         esac
         # 0.5.07: One UI is up, so the "Returning to One UI" layer goes now. It ends
         # itself on One UI's boot events, but twice it stayed over a working One UI

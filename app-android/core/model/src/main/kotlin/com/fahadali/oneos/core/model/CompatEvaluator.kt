@@ -73,11 +73,16 @@ object CompatEvaluator {
         val set = choice?.let { PackageSets.byId(it.packageSetId, sets) }
 
         // Brand, ABI, model scope (G11 and the owner's target list).
-        if (!f.isSamsung) {
+        if (!f.isSamsung && profile == null) {
             out += Finding(
                 "not-samsung", Level.BLOCK, "Not a Samsung phone",
                 "OneOS runs next to One UI, so it needs a Samsung phone " +
                     "(brand '${f.brand}', maker '${f.manufacturer}').",
+            )
+        } else if (!f.isSamsung && profile != null) {
+            out += Finding(
+                "ported-non-samsung", Level.OK, "Ported device: ${profile.label}",
+                "Running on ${f.brand} ${f.model} (${f.device}) with LineageOS / AOSP host support.",
             )
         }
         // 0.4.74: custom ROMs (ports of One UI, ROMs without One UI) are refused outright.

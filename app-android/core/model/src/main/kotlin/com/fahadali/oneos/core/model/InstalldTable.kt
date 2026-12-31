@@ -167,6 +167,12 @@ object InstalldExpected {
      */
     const val SHA256_95 = "86a30991dbd5d91aeda1726ec860b12a2d057dd7b9ca3872f32376478078a23c"
 
+    /**
+     * AOSP / LineageOS 24 (Android 17, CP2A.260605.016, Redmi K60 Pro socrates) IInstalld table:
+     * 55 standard AOSP methods; SDK 37 sets map every call dynamically by name and signature via OneOSInstalldCodes.
+     */
+    const val SHA256_AOSP_A17 = "1f1b94c0353fb2e69862a0f0411d70576a2bc8609e10c6788b425e0bdc41b874"
+
     /** The table the sets of an SDK [sdk] image carry (host_installd.txt's or host_installd_a16.txt's lines). */
     fun carried(sdk: Int): String? = when (sdk) { 37 -> SHA256; 36 -> SHA256_A16; else -> null }
 
@@ -177,7 +183,7 @@ object InstalldExpected {
      * is (root: oneos_root.sh check_table, with the same set's RUNTIME_CODES line).
      */
     fun accepted(sdk: Int, a17OnA16: Boolean = false): Set<String> = when (sdk) {
-        37 -> if (a17OnA16) setOf(SHA256, SHA256_95, SHA256_A16, SHA256_A16_ONEUI80) else setOf(SHA256, SHA256_95)
+        37 -> if (a17OnA16) setOf(SHA256, SHA256_95, SHA256_AOSP_A17, SHA256_A16, SHA256_A16_ONEUI80) else setOf(SHA256, SHA256_95, SHA256_AOSP_A17)
         36 -> setOf(SHA256_A16, SHA256_A16_ONEUI80)
         else -> emptySet()
     }
