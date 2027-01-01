@@ -334,3 +334,6 @@ OPPO; LineageOS of LineageOS LLC.
 Device-scoped experimental patch sources can be registered alongside the stable
 OneOS patches. See the [patch authoring and publishing guide](docs/fold8-patch-channels.md)
 for supported file schemas, source registration, build examples, testing and rollback.
+
+## More Redmi K60 Pro (`socrates`) Mods
+- **All Redmi K60 Pro Mods Hub:** [Ryuketh-Redmi-K60-Pro-Mods](https://github.com/yasin-yildirim-statistics/Ryuketh-Redmi-K60-Pro-Mods)
