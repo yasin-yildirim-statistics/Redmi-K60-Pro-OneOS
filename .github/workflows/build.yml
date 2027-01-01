@@ -24,15 +24,15 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Build OneOSLosCompat.jar shim
+        run: sh scripts/build-los-compat.sh
+
       - name: Run core unit tests
         working-directory: app-android
         env:
           GH_PACKAGES_USER: ${{ github.actor }}
           GH_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :core:model:test :core:safety:test --no-daemon
-
-      - name: Build OneOSLosCompat.jar shim
-        run: sh scripts/build-los-compat.sh
 
       - name: Build and stage guest manager APK
         env:
