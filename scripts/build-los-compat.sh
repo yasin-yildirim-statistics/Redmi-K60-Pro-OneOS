@@ -9,7 +9,7 @@ OUT="${1:-$ROOT/switcher/assets/OneOSLosCompat.jar}"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
-javac -source 11 -target 11 -d "$TMP" \
+javac -source 8 -target 8 -d "$TMP" \
     "$ROOT/switcher/overlays/los_compat/android/net/NetworkPolicyManager.java"
 
 D8=""
@@ -19,6 +19,6 @@ done
 [ -n "$D8" ] || D8=$(command -v d8 || true)
 [ -n "$D8" ] || { echo "d8 not found in ANDROID_HOME/build-tools or PATH" >&2; exit 1; }
 
-"$D8" --min-api 33 --output "$OUT" \
+"$D8" --min-api 33 --classpath "$TMP" --output "$OUT" \
     "$TMP/android/net/NetworkPolicyManager\$AllowedTransportsCallback.class"
 echo "Built $OUT ($(wc -c < "$OUT") bytes)"
