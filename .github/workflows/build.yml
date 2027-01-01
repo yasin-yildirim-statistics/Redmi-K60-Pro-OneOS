@@ -31,6 +31,9 @@ jobs:
           GH_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :core:model:test :core:safety:test --no-daemon
 
+      - name: Build OneOSLosCompat.jar shim
+        run: sh scripts/build-los-compat.sh
+
       - name: Build and stage guest manager APK
         env:
           GH_PACKAGES_USER: ${{ github.actor }}

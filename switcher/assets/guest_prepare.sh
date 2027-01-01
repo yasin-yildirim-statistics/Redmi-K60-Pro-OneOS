@@ -8251,6 +8251,13 @@ if [ -n "$OUI" ] && printf '%s\n' "$OUI" > "$NHOST"; then
     chown 1000:1000 "$NHOST"; chmod 644 "$NHOST"; $BB chcon u:object_r:system_data_file:s0 "$NHOST" 2>/dev/null
     echo "IOemNetd: One UI $OUI for the guest (data/system/oneos_oemnetd_host)"
 fi
+if [ -f "$STAGE/OneOSLosCompat.jar" ] && [ ! -L "$STAGE/OneOSLosCompat.jar" ]; then
+    cp "$STAGE/OneOSLosCompat.jar" "$STAGE/data/oneos_los_compat.jar" 2>/dev/null && \
+        chown 0:0 "$STAGE/data/oneos_los_compat.jar" 2>/dev/null && \
+        chmod 644 "$STAGE/data/oneos_los_compat.jar" 2>/dev/null && \
+        $BB chcon u:object_r:system_file:s0 "$STAGE/data/oneos_los_compat.jar" 2>/dev/null && \
+        echo "LineageOS compat: staged data/oneos_los_compat.jar"
+fi
 rm -f "$VRRDATA"
 if [ -n "${STAGE:-}" ]; then rm -f "$STAGE/data/oneos_oti_enabled"; fi
 VRR_OTI_OFF=1

@@ -180,6 +180,12 @@ if [ -x "$DERIVE" ] && "$DERIVE" $DERIVE_ARGS "$CLASSPATH_FILE" > /data/derive_c
     while read -r kw name value; do
         [ "$kw" = "export" ] && [ -n "$name" ] && export "$name=$value"
     done < "$CLASSPATH_FILE"
+    if [ -f /data/oneos_los_compat.jar ] && [ -n "${BOOTCLASSPATH:-}" ]; then
+        BOOTCLASSPATH="${BOOTCLASSPATH}:/data/oneos_los_compat.jar"
+        export BOOTCLASSPATH
+        sed -i "s|^export BOOTCLASSPATH .*|export BOOTCLASSPATH $BOOTCLASSPATH|" "$CLASSPATH_FILE" 2>/dev/null || true
+        echo "[Pivoted Root] Appended /data/oneos_los_compat.jar to guest BOOTCLASSPATH"
+    fi
     echo "[Pivoted Root] Guest class paths loaded from $CLASSPATH_FILE:"
     sed 's/^/[Pivoted Root]   /' "$CLASSPATH_FILE" | cut -c1-400
 else

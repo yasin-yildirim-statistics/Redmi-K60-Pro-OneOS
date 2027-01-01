@@ -247,6 +247,8 @@ val sessionScripts: Map<String, File> = linkedMapOf(
     "samcam_oneui_compat.txt" to File(repoRoot, "switcher/assets/samcam_oneui_compat.txt"),
     "OneOSCamOneUiCompat-e5.m.jar" to File(repoRoot, "switcher/assets/OneOSCamOneUiCompat-e5.m.jar"),
     "OneOSCamOneUiCompat-f5.k.jar" to File(repoRoot, "switcher/assets/OneOSCamOneUiCompat-f5.k.jar"),
+    // Port (socrates / LineageOS 24): missing AOSP connectivity callback shim for borrowed host tethering APEX.
+    "OneOSLosCompat.jar" to File(repoRoot, "switcher/assets/OneOSLosCompat.jar"),
     "host_installd.txt" to File(repoRoot, "switcher/patches/host_installd.txt"),
     // 0.4.66: One UI 8.5's table, staged as host_installd.txt for SDK 36 (Android 16) images.
     "host_installd_a16.txt" to File(repoRoot, "switcher/patches/host_installd_a16.txt"),
