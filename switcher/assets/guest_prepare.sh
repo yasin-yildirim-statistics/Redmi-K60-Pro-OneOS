@@ -6431,6 +6431,11 @@ if [ "${ONEOS_GUEST_BIO_FEATURES:-1}" = 1 ]; then
     done
     rm -f "$STAGE/oem_feature.xml"
 fi
+if [ -f "$STAGE/OneOSLosCompat.jar" ] && [ ! -L "$STAGE/OneOSLosCompat.jar" ]; then
+    mkdir -p "$STAGE/oem/framework" && cp "$STAGE/OneOSLosCompat.jar" "$STAGE/oem/framework/OneOSLosCompat.jar" &&
+        chmod 755 "$STAGE/oem" "$STAGE/oem/framework" &&
+        chmod 644 "$STAGE/oem/framework/OneOSLosCompat.jar" && OEM_FILES="$OEM_FILES framework/OneOSLosCompat.jar"
+fi
 if [ -n "$OEM_FILES" ]; then
     # A stage copy, not a bind of host data: safe to label like a system file.
     $BB chcon -h -R u:object_r:system_file:s0 "$STAGE/oem" 2>/dev/null || true
@@ -8250,13 +8255,6 @@ OUI=$(getprop ro.build.version.oneui)
 if [ -n "$OUI" ] && printf '%s\n' "$OUI" > "$NHOST"; then
     chown 1000:1000 "$NHOST"; chmod 644 "$NHOST"; $BB chcon u:object_r:system_data_file:s0 "$NHOST" 2>/dev/null
     echo "IOemNetd: One UI $OUI for the guest (data/system/oneos_oemnetd_host)"
-fi
-if [ -f "$STAGE/OneOSLosCompat.jar" ] && [ ! -L "$STAGE/OneOSLosCompat.jar" ]; then
-    cp "$STAGE/OneOSLosCompat.jar" "$STAGE/data/oneos_los_compat.jar" 2>/dev/null && \
-        chown 0:0 "$STAGE/data/oneos_los_compat.jar" 2>/dev/null && \
-        chmod 644 "$STAGE/data/oneos_los_compat.jar" 2>/dev/null && \
-        $BB chcon u:object_r:system_file:s0 "$STAGE/data/oneos_los_compat.jar" 2>/dev/null && \
-        echo "LineageOS compat: staged data/oneos_los_compat.jar"
 fi
 rm -f "$VRRDATA"
 if [ -n "${STAGE:-}" ]; then rm -f "$STAGE/data/oneos_oti_enabled"; fi
