@@ -1,6 +1,6 @@
 > [!IMPORTANT]
-> **Redmi K60 Pro (`socrates` / `22127RK46C`) — LineageOS 24 (Android 17) Port**
-> This fork ports OneOS to run on **Redmi K60 Pro (`socrates`, SM8550)** running **LineageOS 24 (Android 17)** with **KernelSU Next** (verified booting **ColorOS 17** with 120Hz display, 5G, Wi-Fi, Bluetooth, Audio, and Camera2).
+> **Unofficial OneOS Port — Redmi K60 Pro (`socrates` / `22127RK46C`) / LineageOS 24 (Android 17)**
+> Unofficial community fork porting [`fahadalijaved/OneOS`](https://github.com/fahadalijaved/OneOS) (built on [`WeWaffles/OneLineage`](https://github.com/WeWaffles/OneLineage)) to **Redmi K60 Pro (`socrates`, SM8550)** running **LineageOS 24 (Android 17)** with **KernelSU Next**. Not affiliated with the OneOS team.
 > - **Download ready-to-install APK:** [GitHub Releases](https://github.com/yasin-yildirim-statistics/Redmi-K60-Pro-OneOS/releases)
 > - **Full Porting Guide & Upstream Rebase Instructions:** [PORTING_GUIDE.md](PORTING_GUIDE.md)
 > - **More Redmi K60 Pro (`socrates`) Mods by Ryuketh:** [All Mods Hub](https://github.com/yasin-yildirim-statistics/Ryuketh-Redmi-K60-Pro-Mods) · [HyperOS 3 Camera](https://github.com/yasin-yildirim-statistics/Redmi-K60-Pro-Hyperos-Camera) · [HyperOS Gallery & HyperCore](https://github.com/yasin-yildirim-statistics/Redmi-K60-Pro-HyperOS-Gallery) · [WA Cam Redirect](https://github.com/yasin-yildirim-statistics/Redmi-K60-Pro-WhatsApp-Cam-Redirect) · [GCam Config](https://github.com/yasin-yildirim-statistics/Redmi-K60-Pro-GCam-Config) · [OrangeFox Recovery](https://github.com/yasin-yildirim-statistics/Redmi-K60-Pro-OrangeFox-Unofficial) · [TWRP Recovery](https://github.com/yasin-yildirim-statistics/Redmi-K60-Pro-TWRP-Unofficial)
