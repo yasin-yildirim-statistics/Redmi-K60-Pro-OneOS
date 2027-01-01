@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> **Redmi K60 Pro (`socrates` / `22127RK46C`) — LineageOS 24 (Android 17) Port**
+> This fork ports OneOS to run on **Redmi K60 Pro (`socrates`, SM8550)** running **LineageOS 24 (Android 17)** with **KernelSU Next** (verified booting **ColorOS 17** with 120Hz display, 5G, Wi-Fi, Bluetooth, Audio, and Camera2).
+> - **Download ready-to-install APK:** [GitHub Releases](https://github.com/yasin-yildirim-statistics/Redmi-K60-Pro-OneOS/releases)
+> - **Full Porting Guide & Upstream Rebase Instructions:** [PORTING_GUIDE.md](PORTING_GUIDE.md)
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/banner-dark-2x.png">

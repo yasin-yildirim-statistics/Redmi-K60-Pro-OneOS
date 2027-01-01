@@ -11421,6 +11421,40 @@ if [ "$A17_ON_A16" = 1 ]; then
         echo "!!! WARNING: tethering_connectivity_native_a17.so is not staged: the image's libandroid.so will not load on One UI 8's tethering module"
     fi
 fi
+# Port (socrates / LineageOS 24): auto-patch host service-connectivity.jar on-device (cached by host
+# SHA-256 in $STAGE/data/oneos_sc_patched.jar) to NOP LineageOS-only NetworkPolicyManager calls
+# (registerAllowedTransportsCallback, notifyDenylistChanged) missing from older guest framework.jar.
+HOST_SCJ="/apex/com.android.tethering/javalib/service-connectivity.jar"
+SC_PATCHED=""
+if [ -f "$HOST_SCJ" ] && [ -f "$STAGE/OneOSLosCompat.jar" ] && [ ! -L "$STAGE/OneOSLosCompat.jar" ]; then
+    SC_CACHE="$STAGE/data/oneos_sc_patched.jar"
+    SC_HASH_FILE="$STAGE/data/oneos_sc_patched.sha256"
+    HOST_SC_SHA=$($BB sha256sum "$HOST_SCJ" 2>/dev/null | $BB cut -d' ' -f1)
+    if [ -n "$HOST_SC_SHA" ] && [ -f "$SC_CACHE" ] && [ "$(cat "$SC_HASH_FILE" 2>/dev/null)" = "$HOST_SC_SHA" ]; then
+        SC_PATCHED="$SC_CACHE"
+    elif [ -n "$HOST_SC_SHA" ]; then
+        mkdir -p "$STAGE/data" 2>/dev/null || true
+        if CLASSPATH="$STAGE/OneOSLosCompat.jar" /system/bin/app_process64 /system/bin com.oneos.los.PatchConnectivity "$HOST_SCJ" "$SC_CACHE.tmp" 2>&1; then
+            mv -f "$SC_CACHE.tmp" "$SC_CACHE" && printf '%s\n' "$HOST_SC_SHA" > "$SC_HASH_FILE"
+            SC_PATCHED="$SC_CACHE"
+        else
+            rm -f "$SC_CACHE.tmp" "$SC_CACHE" "$SC_HASH_FILE"
+        fi
+    fi
+fi
+[ -z "$SC_PATCHED" ] && [ -f "/data/local/tmp/oneos_los/service-connectivity_patched.jar" ] && [ ! -L "/data/local/tmp/oneos_los/service-connectivity_patched.jar" ] && SC_PATCHED="/data/local/tmp/oneos_los/service-connectivity_patched.jar"
+if [ -n "$SC_PATCHED" ]; then
+    chmod 644 "$SC_PATCHED" 2>/dev/null || true
+    $BB chcon u:object_r:system_file:s0 "$SC_PATCHED" 2>/dev/null || true
+    for d in "$ROOTFS/apex/com.android.tethering" "$ROOTFS/apex/com.android.tethering"@*; do
+        SCJ="$d/javalib/service-connectivity.jar"
+        [ -f "$SCJ" ] && [ ! -L "$SCJ" ] || continue
+        $BB mount --make-private "$d" 2>/dev/null || true
+        $BB umount -l "$SCJ" 2>/dev/null || true
+        $BB mount --bind "$SC_PATCHED" "$SCJ" &&
+            echo "LineageOS compat: bound $SC_PATCHED -> $SCJ"
+    done
+fi
 # 0.5.79 test 6: the tethering module train 374252000 (Google Play system update, December) refuses "26Q3+"
 # platforms (sdk_full above 37.0: One UI 9.5, Pixel 18) on kernels older than 5.15. On the S22 Ultra (5.10;
 # 374234020 had no such rule and booted on 0.5.74) the guest's netd aborted every 5 s ("libnetd_updatable_init:
